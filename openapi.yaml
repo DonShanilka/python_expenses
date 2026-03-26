@@ -1,0 +1,80 @@
+openapi: 3.0.3
+info:
+  title: ExpensePro API
+  description: API documentation for the Expense Management System.
+  version: 1.0.0
+servers:
+  - url: http://localhost:8000/api
+paths:
+  /expenses/:
+    get:
+      summary: List all expenses
+      responses:
+        "200":
+          description: A list of expenses
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Expense"
+    post:
+      summary: Create a new expense
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Expense"
+      responses:
+        "201":
+          description: Expense created
+  /expenses/{id}/:
+    get:
+      summary: Get expense details
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+    delete:
+      summary: Delete an expense
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+components:
+  schemas:
+    Expense:
+      type: object
+      required:
+        - title
+        - amount
+        - category
+        - date
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        title:
+          type: string
+          maxLength: 200
+        amount:
+          type: string
+          format: decimal
+        category:
+          type: string
+          enum: [Food, Transport, Entertainment, Health, Utilities, Other]
+        date:
+          type: string
+          format: date
+        description:
+          type: string
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
